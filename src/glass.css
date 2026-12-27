@@ -1,0 +1,400 @@
+/* The entire stylesheet exists only during this plugin's registration.
+   The composition is underneath Hermes. It never takes focus or a click. */
+#hermes-clear-water {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none !important;
+  background: #0b1123; overflow: hidden; visibility: hidden; user-select: none;
+}
+#hermes-clear-water[data-ready] { visibility: visible }
+#hermes-clear-water canvas { display: block; width: 100%; height: 100%; pointer-events: none }
+#hermes-clear-water::after {
+  position: absolute; content: ""; inset: 0;
+  background: radial-gradient(ellipse 42% 72% at 44% 48%, #02081453 12%, #050d1b39 61%, transparent 93%),
+              linear-gradient(180deg, #02091518, transparent 30%, transparent 75%, #040d201c);
+}
+#hermes-clear-water > i {
+  position: fixed; display:block; top:anchor(top,0px); left:anchor(left,0px);
+  width:anchor-size(width,0px); height:anchor-size(height,0px);
+  pointer-events:none; visibility:hidden; overflow:hidden;
+}
+#hermes-clear-water [data-lens="rail"] { position-anchor:--cw-rail }
+#hermes-clear-water [data-lens="sidebar"] { position-anchor:--cw-sidebar }
+#hermes-clear-water [data-lens="composer"] { position-anchor:--cw-composer }
+#hermes-clear-water [data-lens="new"] { position-anchor:--cw-new }
+#hermes-clear-water [data-lens="header"] { position-anchor:--cw-header }
+/* Hermes already exposes the visible chat pane as a positioning anchor.
+   Follow it even before the first frame, without overriding its name. */
+#hermes-clear-water [data-lens="view"] { position-anchor:--portal-workspace }
+
+BODY { isolation:isolate }
+SHELL {
+  --cw-tint: rgb(13 25 41 / 10%);
+  --cw-frost: linear-gradient(155deg, #dff1ff1b, #a0d0ff08 38%, #94b5e309 70%, #c1e2ff1a);
+  --cw-rim: inset 0 1px 1px #edfbff65, inset 0 -1px 1px #b4d9ff36,
+    inset 1px 0 2px #d6f2ff2e, inset -1px 0 2px #d1f0ff24, 0 4px 20px #010a1b2b;
+  --cw-ink:#f1f8ff; --cw-soft:#cedfeb; --cw-muted:#b4cfe1; --cw-sea:#a3f5ea;
+  --cw-you:#ffc4aa; --cw-reply:#c5eaff;
+  --cw-thought:#d5b6ff; --cw-worked:#ffdc92; --cw-ran:#86f1cf;
+  --cw-active:rgb(88 208 198 / 19%); --cw-hover:rgb(207 235 255 / 13%);
+  --cw-pill:rgb(16 32 50 / 54%);
+  --cw-edge:rgb(200 234 255 / 21%);
+  --cw-art-clear:linear-gradient(transparent,transparent);
+  --artwork-paint:var(--cw-art-clear);
+  --artwork-blend:normal;
+  --artwork-panel-noise:var(--cw-art-clear);
+  --artwork-stage-noise:var(--cw-art-clear);
+  --artwork-veil:var(--cw-tint);
+  --portal-surface-stage-veil-conversation:var(--cw-tint);
+  --portal-surface-stage-veil:var(--cw-tint);
+  --portal-surface-canvas:transparent;
+  --portal-sidebar-panel-background:var(--cw-tint);
+  --portal-sidebar-background:#102039c9;
+  --portal-composer-fill:rgb(13 25 41 / 38%);
+  --portal-composer-prompt-ink:var(--cw-soft);
+  --portal-composer-dock-floor:transparent;
+  --portal-status-chip-fill:var(--cw-pill);
+  --portal-stroke-hairline:var(--cw-edge);
+  --portal-stroke-divider:#d7edff25;
+  --portal-tab-ink:var(--cw-soft);
+  --portal-tab-ink-active:var(--cw-ink);
+  --portal-tab-count-ink:var(--cw-muted);
+  --portal-tab-underline-active:var(--cw-sea);
+  --portal-nav-brand-ink:var(--cw-ink);
+  --portal-nav-ink:var(--cw-soft);
+  --portal-nav-ink-active:var(--cw-ink);
+  --portal-nav-count-ink:var(--cw-muted);
+  --portal-nav-fill-selected:var(--cw-active);
+  --portal-nav-fill-hover:var(--cw-hover);
+  --portal-sidebar-hover:var(--cw-hover);
+  --portal-sidebar-press:#ceefff30;
+  --portal-sidebar-action:rgb(176 218 246 / 11%);
+  --portal-sidebar-action-key:#c3e9ff14;
+  --portal-sidebar-action-rim:var(--cw-edge);
+  --portal-sidebar-key-ink:var(--cw-soft);
+  --portal-sidebar-row-ink:var(--cw-ink);
+  --portal-sidebar-chat-ink:var(--cw-soft);
+  --portal-sidebar-row-selected:var(--cw-active);
+  --portal-sidebar-row-selected-ink:var(--cw-ink);
+  --portal-sidebar-row-selected-rule:#8bf3e273;
+  --portal-sidebar-row-selected-shadow:inset 0 0 0 1px #91fff26b;
+  --portal-sidebar-agent-fill:linear-gradient(120deg,#9bdeff15,#a9c8ff0a);
+  --portal-sidebar-agent-fill-open:linear-gradient(130deg,#86eeed23,#8aced413);
+  --portal-sidebar-agent-fill-bot:var(--portal-sidebar-agent-fill-open);
+  --portal-sidebar-agent-rule:#a0f8ee46;
+  --portal-sidebar-agent-rule-bot:#a0f8ee46;
+  --portal-sidebar-machine-fill:#03132628;
+  --portal-sidebar-card:#10213b40;
+  --portal-sidebar-agent-subtitle:var(--cw-muted);
+  --portal-sidebar-meta:var(--cw-soft);
+  --portal-sidebar-count-fill:#73f2db22;
+  --portal-sidebar-dot-ink:var(--cw-soft);
+  --portal-sidebar-branch-arrow-ink:var(--cw-muted);
+  --portal-sidebar-offer-fill:var(--cw-pill);
+  --portal-sidebar-offer-ground:#0e2036;
+  --portal-sidebar-offer-title-ink:var(--cw-ink);
+  --portal-sidebar-offer-body-ink:var(--cw-soft);
+  --portal-sidebar-offer-share-ink:var(--cw-ink);
+  --portal-sidebar-offer-decline-ink:var(--cw-soft);
+  background:transparent !important;
+}
+/* Keep pop-up menus, editor and terminal content on their own native theme. */
+SHELL :is(.portal-sidebar,.portal-global-nav,[data-chat-surface],[data-panel-header],
+          [data-slot="portal-status-bar"],[data-redesigned-composer],[data-portal-composer]) {
+  --ui-base:var(--cw-ink);
+  --ui-text-primary:var(--cw-ink); --ui-text-secondary:var(--cw-soft);
+  --ui-text-tertiary:var(--cw-muted); --ui-text-quaternary:var(--cw-muted);
+  --portal-text-primary:var(--cw-ink); --portal-text-secondary:var(--cw-soft);
+  --portal-text-tertiary:var(--cw-muted); --portal-text-quaternary:var(--cw-muted);
+  --portal-text-brand:var(--cw-sea);
+  --portal-text-chrome:var(--cw-soft);
+  --portal-status-online:#9df6d4;
+  --portal-surface-chrome:#ceebff14;
+  --portal-surface-chrome-hover:var(--cw-hover);
+  --portal-surface-chrome-pressed:#c4e9fa38;
+  --portal-surface-brand-selected:var(--cw-active);
+  --portal-surface-row-hover:var(--cw-hover);
+  --ui-green:#9df6d4; --ui-success:#9df6d4;
+  --ui-stroke-primary:#c7eaf944; --ui-stroke-secondary:#c7eaf92c;
+  --ui-stroke-tertiary:#c7eaf924;
+  --dt-foreground:var(--cw-ink); --dt-muted-foreground:var(--cw-soft);
+  --foreground:var(--cw-ink); --muted-foreground:var(--cw-soft);
+  --sidebar-foreground:var(--cw-ink);
+  color:var(--cw-ink);
+  text-shadow:0 1px 3px #001025ad;
+}
+/* Match the shell's native bounds, including collapsed, docked and tiled states. */
+SHELL .portal-global-nav {
+  anchor-name:--cw-rail;
+  background:linear-gradient(150deg,#c9eaff0e,transparent 48%,#88bcf010),var(--cw-tint);
+  box-shadow:inset -1px 0 0 #dbf8ff22;
+}
+SHELL .portal-sidebar {
+  anchor-name:--cw-sidebar;
+  border-radius:23px;
+  background:var(--cw-frost),var(--cw-tint) !important;
+  box-shadow:var(--cw-rim);
+}
+SHELL .portal-new-session {
+  anchor-name:--cw-new;
+  border-radius:14px;
+  box-shadow:inset 0 1px #e9f9ff47,inset 0 -1px #cbebff29,0 2px 5px #05132821;
+}
+SHELL [data-zone-pane="workspace"]:has([data-chat-surface]),
+SHELL [data-zone-pane^="chat"]:has([data-chat-surface]) {
+  background:var(--cw-tint) !important;
+}
+SHELL [data-panel-header] { anchor-name:--cw-header }
+SHELL [data-chat-surface], SHELL [data-chat-surface] [data-slot="composer-bounds"] {
+  background:transparent !important;
+}
+SHELL [data-slot="composer-dock"][data-redesigned-composer]::before {
+  background:linear-gradient(transparent,#05132738) !important;
+}
+SHELL [data-redesigned-composer] [data-slot="composer-surface"] {
+  anchor-name:--cw-composer;
+  background:linear-gradient(158deg,#ffffff29,#ffffff08 44%,#ffffff0e 72%,#ffebdf24),#12151a8a;
+  border-radius:22px;
+  box-shadow:var(--cw-rim),inset 0 0 0 1px #ffc4aa96,0 9px 26px #02071553;
+}
+SHELL [data-slot="composer-surface"] [contenteditable="true"] {
+  color:var(--cw-you); caret-color:var(--cw-you);
+}
+SHELL [data-slot="aui_assistant-message-content"] {
+  text-shadow:0 1px 3px #02091bf0,0 0 7px #030c22cb;
+}
+SHELL [data-slot="aui_user-message-text"] { color:var(--cw-you) }
+SHELL [data-slot="aui_assistant-message-content"] > .aui-md {
+  color:var(--cw-reply);
+  --tw-prose-body:var(--cw-reply);
+}
+SHELL [data-slot="aui_assistant-message-content"] > .aui-md :is(p,li,blockquote) { color:var(--cw-reply) }
+SHELL [data-slot="pane-tab"] { border-radius:12px }
+SHELL [data-slot="portal-status-bar-chip"] > * { border-radius:12px }
+
+/* Readable ink and a soft backing follow the actual reply, never a whole
+   conversation column. Layout, selection and scrolling remain native. */
+SHELL .portal-sidebar {
+  --portal-sidebar-label:var(--cw-muted);
+  --portal-sidebar-agent-texture-opacity:.085;
+  --portal-sidebar-background:rgb(13 29 46 / 41%);
+  --portal-sidebar-agent-subtitle:var(--cw-soft);
+  --portal-sidebar-agent-rule:rgb(176 239 243 / 38%);
+}
+SHELL .portal-sidebar :is(.portal-agent-subtitle,[data-slot="session-meta"],[data-slot="sidebar-section-label"]) {
+  color:var(--cw-soft);
+}
+SHELL .portal-sidebar .portal-status-value { color:inherit }
+/* Only the pinned strip needs a solid floor. Leave hover and press layers
+   to Hermes and keep the scrolling rows themselves translucent. */
+SHELL .portal-sidebar :is([data-slot="gateway-group"][data-open="true"] > [data-slot="gateway-heading"],
+                          .portal-hidden-heading,.portal-pinned-shelf) {
+  --portal-sidebar-background:#102039;
+  --artwork-panel-noise:var(--cw-frost);
+}
+SHELL [data-slot="portal-status-bar"] {
+  --portal-status-chip-fill:#112b43b3;
+  --portal-text-primary:#e0edf7;
+  --portal-text-brand:#91f5e8;
+  color:#e0edf7;
+}
+BODY [data-slot="portal-status-bar"] [data-slot="portal-status-bar-chip"] > *,
+BODY [data-slot="portal-status-bar"] [data-slot="portal-status-bar-toggle"] {
+  background-color:#10253bc2; color:#d9ebf7; box-shadow:inset 0 1px #e0f8ff30;
+}
+BODY [data-slot="portal-status-bar"] [data-slot="portal-status-bar-chip"] > :hover {
+  background-color:#335267;
+}
+SHELL .portal-composer-model-name { color:var(--cw-ink) }
+SHELL [data-slot="composer-surface"]:focus-within {
+  box-shadow:var(--cw-rim),inset 0 0 0 1px #ffba91e0,0 6px 20px #02071560;
+}
+SHELL [data-chat-surface] .composer-human-message {
+  --dt-user-bubble:rgb(41 35 33 / 55%);
+  border-radius:17px;
+  background:linear-gradient(145deg,#ffefde21,#ffffff08 54%,#ffd3b819),#1a1719a8 !important;
+  box-shadow:inset 0 1px #ffdfcc77, inset 0 0 0 1px #ffc4aa70,0 1px 6px #030c1b44;
+  color:var(--cw-you);
+}
+SHELL [data-slot="aui_assistant-message-content"] {
+  background:rgb(8 11 17 / 30%); border-radius:12px;
+  box-shadow:0 0 14px 9px rgb(8 11 17 / 30%);
+  text-shadow:0 1px 2px #000a1d,0 0 5px #000b1df5,0 0 10px #000918cc;
+}
+SHELL [data-chat-surface] [data-slot="aui_msg-footer"] {
+  --ui-text-quaternary:#c3dbe6; --ui-text-tertiary:#c3dbe6;
+  color:#c3dbe6;
+}
+/* Dense settings pages keep their own foreground palette and a stronger
+   translucent veil. Opaque controls, menus and warnings stay functional. */
+SHELL [data-page-surface] {
+  --portal-tab-ink:var(--ui-text-secondary);
+  --portal-tab-ink-active:var(--ui-text-primary);
+  --portal-tab-count-ink:var(--ui-text-secondary);
+  --portal-tab-underline-active:var(--ui-text-primary);
+  --portal-surface-canvas:rgb(9 21 38 / 61%);
+  --portal-sidebar-panel-background:rgb(12 30 49 / 46%);
+  --portal-sidebar-background:rgb(12 30 49 / 79%);
+  --artwork-veil:transparent;
+  --portal-surface-stage-veil:transparent;
+  background:linear-gradient(130deg,#16293d85,#060f20ad) !important;
+}
+SHELL [data-page-surface] [data-slot="page-toolbar"] { background:#122237f2 !important }
+SHELL [data-page-surface] .catalog-bento article {
+  background:linear-gradient(150deg,#264057b8,#102138db) !important;
+  box-shadow:var(--cw-rim);
+}
+LIGHT [data-page-surface] {
+  --portal-surface-canvas:rgb(240 246 252 / 80%);
+  --portal-sidebar-panel-background:rgb(246 250 255 / 55%);
+  --portal-sidebar-background:rgb(247 251 255 / 91%);
+  background:linear-gradient(135deg,#eff8ffde,#e6f1ffbd) !important;
+}
+LIGHT [data-page-surface] [data-slot="page-toolbar"] { background:#eff6fcfa !important }
+LIGHT [data-page-surface] .catalog-bento article {
+  background:linear-gradient(145deg,#ffffffa8,#e9f6ffc9) !important;
+}
+/* A pinned toolbar must hide the labels scrolling directly beneath it. */
+SHELL [data-page-surface] .portal-page-sticky-bar:is([data-pinned],[data-title-visible]) {
+  --portal-page-bar-fill:#102236;
+}
+LIGHT [data-page-surface] .portal-page-sticky-bar:is([data-pinned],[data-title-visible]) {
+  --portal-page-bar-fill:#eef6fc;
+}
+
+/* Join consecutive work blocks without wrapping or reparenting Hermes's
+   controls. Only the top and bottom of a run have rounded edges. */
+SHELL [data-slot="aui_thread-content"] {
+  --cw-rule:rgb(197 223 255 / 14%);
+  --cw-frame:rgb(229 242 255 / 29%);
+  --cw-work:rgb(15 19 26 / 60%);
+  --cw-tool:rgb(27 32 40 / 57%);
+  --cw-head:rgb(39 45 54 / 63%);
+}
+SHELL [data-slot="aui_thread-content"] :is(
+  [data-slot="aui_thinking-disclosure"],[data-tool-row],[data-tool-summary],
+  [data-slot="aui_turn-work-summary"][data-conversation-scaffold]
+) {
+  --conversation-scaffold-text:#d7e5f2;
+  --conversation-scaffold-meta:#adbed3;
+  --ui-text-tertiary:#d0e1ed;
+  --portal-text-secondary:#d0e1ed;
+  --disclosure-caret-rest:.78;
+  opacity:1;
+  color:#dbe9f4;
+  text-shadow:none;
+}
+SHELL [data-slot="aui_thread-content"] [data-slot="aui_assistant-message-content"] {
+  --scaffold-block-gap:0px;
+  --tool-row-gap:0px;
+  & > :is([data-slot="aui_thinking-disclosure"],[data-slot="tool-block"]:not([data-delegate-card],[inert]),[data-slot="aui_turn-work-summary"][data-conversation-scaffold]) {
+    --cw-tile:var(--cw-work);
+    box-sizing:border-box;
+    border-radius:15px;
+    background:linear-gradient(105deg,#ffffff12,#ffffff03 48%,#ecf7ff09),var(--cw-tile) !important;
+    box-shadow:inset 1px 0 var(--cw-frame),inset -1px 0 var(--cw-frame),
+               inset 0 1px var(--cw-top,#d7ecff45),inset 0 -1px var(--cw-bottom,var(--cw-frame));
+    &:is([data-slot="tool-block"]) { --cw-tile:var(--cw-tool) }
+    &:is([data-slot="aui_turn-work-summary"]) { --cw-tile:var(--cw-head) }
+    &:has(+ :is([data-slot="aui_thinking-disclosure"],[data-slot="tool-block"]:not([data-delegate-card],[inert]),[data-slot="aui_turn-work-summary"][data-conversation-scaffold])) {
+      border-bottom-left-radius:0;
+      border-bottom-right-radius:0;
+      --cw-bottom:transparent;
+    }
+    & + :is([data-slot="aui_thinking-disclosure"],[data-slot="tool-block"]:not([data-delegate-card],[inert]),[data-slot="aui_turn-work-summary"][data-conversation-scaffold]) {
+      margin-top:0;
+      border-top-left-radius:0;
+      border-top-right-radius:0;
+      --cw-top:var(--cw-rule);
+    }
+  }
+}
+SHELL [data-slot="aui_thread-content"] :is(
+  [data-slot="aui_thinking-disclosure"],[data-tool-row]:not([data-tool-open]),
+  [data-tool-summary],[data-slot="aui_turn-work-summary"][data-conversation-scaffold]
+) {
+  padding:.46rem .86rem;
+}
+SHELL [data-slot="aui_thread-content"] [data-tool-steps] > [data-tool-row] + [data-tool-row] {
+  box-shadow:inset 0 1px var(--cw-rule);
+}
+SHELL [data-slot="aui_thread-content"] [data-tool-row] [data-slot="tool-glyph"] {
+  color:var(--cw-ran);
+}
+SHELL [data-slot="aui_thread-content"] [data-slot="aui_thinking-disclosure"][data-conversation-scaffold] {
+  --conversation-scaffold-text:var(--cw-thought);
+}
+SHELL [data-slot="aui_thread-content"] [data-slot="aui_thinking-snippet"] {
+  color:#bacbdd;
+  font-weight:400;
+}
+SHELL [data-slot="aui_thread-content"] [data-slot="aui_thinking-body"] {
+  margin-top:.4rem;
+  padding-block:.48rem .2rem;
+  border-top:1px solid var(--cw-rule);
+  color:#dfebf8;
+}
+SHELL [data-slot="aui_thread-content"] [data-slot="aui_assistant-message-content"] [data-slot="code-card"] {
+  --ui-bg-editor:#11151c;
+  --expandable-fade-from:#11151c;
+  background:linear-gradient(135deg,#161c26d6,#0a0e16cf) !important;
+  box-shadow:inset 0 0 0 1px #abd6ff38;
+  border-radius:9px;
+  text-shadow:none;
+}
+/* Hermes may put the work summary one level above the message. Connect
+   its edge only while expanded and immediately followed by work rows. */
+SHELL [data-slot="aui_response-group"] > [data-slot="aui_turn-work-summary"][data-conversation-scaffold] {
+  --conversation-scaffold-text:var(--cw-worked);
+  border-radius:15px;
+  background:linear-gradient(125deg,#dcf3ff19,#b8dafa05 68%),var(--cw-head);
+  box-shadow:inset 0 0 0 1px var(--cw-frame),inset 0 1px #e6f6ff38;
+  font-weight:500;
+  & > [data-slot="disclosure-row"] > button[aria-expanded] {
+    flex:1;
+    max-width:none;
+    justify-content:space-between;
+  }
+  &:has(> [data-slot="disclosure-row"] > [aria-expanded="true"]):has(+ [data-slot="aui_assistant-message-root"] > [data-slot="aui_assistant-message-content"] > :is([data-slot="aui_thinking-disclosure"],[data-tool-group],[data-tool-row]):first-child) {
+    border-radius:15px 15px 0 0;
+    box-shadow:inset 1px 0 var(--cw-frame), inset -1px 0 var(--cw-frame), inset 0 1px #e6f6ff54;
+    & + [data-slot="aui_assistant-message-root"] {
+      margin-top:calc(-1 * var(--scaffold-block-gap));
+      & > [data-slot="aui_assistant-message-content"] {
+        border-top-left-radius:0;
+        border-top-right-radius:0;
+        & > :first-child {
+          --cw-top:var(--cw-rule);
+          border-top-left-radius:0;
+          border-top-right-radius:0;
+        }
+      }
+    }
+  }
+}
+SHELL [data-slot="aui_thread-content"] [data-tool-group] [data-tool-row][data-tool-open]:not([data-file-edit]) {
+  --ui-bg-editor:#161b24;
+  --ui-bg-elevated:#161b24;
+  --ui-bg-card:#161b24;
+  background:rgb(8 11 16 / 36%) !important;
+  border-color:transparent;
+  border-radius:0;
+}
+SHELL [data-slot="aui_thread-content"] [data-tool-group] [data-tool-row][data-tool-open] > :first-child {
+  padding-inline:.8rem;
+}
+SHELL [data-slot="aui_thread-content"] [data-slot="aui_thinking-body"] .aui-md {
+  color:#dfebf8;
+}
+/* Leave room for the native floating Copy button beside the exit code. */
+SHELL [data-slot="aui_thread-content"] [data-slot="tool-entry-body"] > div:has(> code + span.tabular-nums) {
+  padding-inline-end:2.6rem;
+  background:rgb(9 12 17 / 56%);
+  border-radius:8px;
+}
+
+SHELL [data-slot="aui_thread-content"] :is([data-tool-summary],[data-tool-row]) [data-slot="disclosure-row"] {
+  --conversation-scaffold-text:var(--cw-ran);
+}
+SHELL [data-slot="aui_thread-content"] [data-slot="aui_turn-work-summary"] [data-slot="disclosure-row"] {
+  --conversation-scaffold-text:var(--cw-worked);
+}
+SHELL [data-slot="aui_thread-content"] [data-slot="disclosure-row-toggle"] { font-weight:500 }
